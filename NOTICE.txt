@@ -1,0 +1,5 @@
+UltraFast-LiNET is a research project by Yuhan Chen and coauthors.
+https://github.com/YuhanChen2024/UltraFast-LiNET
+The browser demonstration adapts the released weights and model code to JavaScript. The original work is licensed under Apache-2.0. See LICENSE.txt.
+The LOL-v1 evaluation images are credited to Wei et al., BMVC 2018. https://daooshee.github.io/BMVC2018website/
+The three other photographs are from Unsplash. Photo links are in the project credits. Font licenses are included under assets/fonts/.

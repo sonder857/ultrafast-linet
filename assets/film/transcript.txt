@@ -1,0 +1,25 @@
+UltraFast-LiNET Max | Silent experiment film
+
+00:00   UltraFast-LiNET Max enhances low-light images with 180 learned parameters. A moving divider compares a simulated low-light input on the left with the model output on the right. The Kyoto street photograph was divided by six in encoded RGB and rounded to 8 bits. This illustration is separate from the LOL-v1 results. Photograph from Unsplash.
+
+00:06   LOL-v1 pair 111. A moving divider reveals a steel utensil holder. The normal-light reference stays beside the comparison. RGB PSNR rises from 5.61 dB to 22.54 dB. Higher PSNR means lower squared error against the reference.
+
+00:14   Pair 111. Matching crops compare a clipped 6× RGB gain with the model and the reference. In the released Max decoder, each of the five final upsampling branches adds one copy of the input. The output shortcut adds a sixth. The learned part further changes the image. The steel looks cooler than in the reference. Full-image scores follow. 6× gain 16.20 dB   /   0.528 SSIM. LiNET Max 22.54 dB   /   0.567 SSIM.
+
+00:22   Pair 179. The pink tassel is too bright. Amber marks pixels for which one or more RGB channels reach 255. This occurs at 44,353 of 240,000 output pixels (18.5%) and 12 pixels in the reference. Gamma 0.4 19.09 dB   /   0.735 SSIM. LiNET Max 10.94 dB   /   0.438 SSIM.
+
+00:30   Pair 780. The enhanced floor looks grayer than the blue reference. The left panel switches from fixed 6× gain to the power curve x^0.4. Both outperform the model in RGB PSNR. Both baselines act on encoded RGB values in [0, 1]. 6× gain 21.91 dB   /   0.514 SSIM. LiNET Max 17.32 dB   /   0.475 SSIM. Gamma 0.4 22.69 dB   /   0.633 SSIM.
+
+00:37   A central feature and eight surrounding features are highlighted in an 11 × 11 grid. Five parallel branches use shift distances 1 through 5. A learned pointwise transform and sigmoid turn the sum of the nine samples into a gate on the central feature. At distance zero, each branch reads the center nine times.
+
+00:46   Pair 111. Set every shift distance to zero without retraining. The mean absolute difference between the two 8-bit results is 0.54 levels per channel. The difference panel magnifies absolute RGB differences by 24 and clips the display at 255. Look along the borders and the holes in the steel holder. Zero shifts 22.62 dB   /   0.569 SSIM. LiNET Max 22.54 dB   /   0.567 SSIM.
+
+00:54   Mean scores over all paired images, computed independently for each image before averaging.
+Method                    RGB PSNR (dB)       SSIM
+Input                         7.77           0.195
+Gamma 0.4                    14.59           0.621
+Fixed 6× gain                16.30           0.481
+All shifts at zero           18.21           0.534
+LiNET Max                    18.20           0.532
+
+01:02   LiNET Max beats 6× gain on 11 of 15 pairs. This comparison uses RGB PSNR. Yuhan Chen et al., Optics & Laser Technology, 2026. The project team evaluated the released weights on the 15 LOL-v1 eval15 pairs. Source photograph for opening and closing shots: https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e
